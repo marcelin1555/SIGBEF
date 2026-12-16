@@ -338,7 +338,9 @@ def renovar_emprestimo(emprestimo_id: int,
     que o sistema não tem. Pelo app o aluno decide sozinho, então ali as
     regras de `pode_renovar` são obrigatórias.
     """
-    with db_cursor() as cur:
+    # imediato: o limite é conferido e gravado na mesma trava; sem isso,
+    # dois toques simultâneos em "renovar" passam os dois.
+    with db_cursor(imediato=True) as cur:
         cur.execute(
             """SELECT e.id, e.usuario_id, e.exemplar_id, e.data_prevista,
                        e.renovacoes, e.colecao_id, u.perfil

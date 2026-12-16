@@ -10,6 +10,7 @@ from tests.base import SigbefTestCase
 
 from sigbef import api, auth, database, notificacoes, servicos
 from sigbef.erros import RegraNegocioError
+from sigbef.servicos import emprestimos
 
 
 PAYLOADS = ["' OR '1'='1", "'; DROP TABLE usuario; --", "admin'--",
@@ -37,6 +38,54 @@ class TestInjecaoSQL(SigbefTestCase):
             servicos.relatorio_circulacao(inicio=p, fim=p)
         self.assertEqual(len(servicos.listar_usuarios()), 1)
         self.assertEqual(len(servicos.listar_livros()), 1)
+
+
+class TestRenovacaoEmParalelo(SigbefTestCase):
+    def test_renovacoes_simultaneas_respeitam_o_limite(self):
+        u = self.criar_usuario()
+        self.criar_livro()
+        with database.db_cursor() as cur:
+            cur.execute("SELECT codigo_barras FROM exemplar LIMIT 1")
+            codigo = cur.fetchone()[0]
+        emp_id = servicos.realizar_emprestimo(
+            codigo_exemplar=codigo, matricula_usuario="aluno1")["id"]
+        database.set_config("LIMITE_RENOVACOES", "1")
+        original = emprestimos._motivo_para_nao_renovar
+
+        def lenta(cur, emp):
+            motivo = original(cur, emp)
+            time.sleep(0.3)  # alarga a janela entre conferir e gravar
+            return motivo
+
+        largada = threading.Barrier(5)
+        aceitas = []
+
+        def tentar():
+            largada.wait()
+            try:
+                aceitas.append(servicos.renovar_emprestimo(
+                    emp_id, validar_regras=True))
+            except RegraNegocioError:
+                pass
+
+        with patch.object(emprestimos, "_motivo_para_nao_renovar", lenta):
+            threads = [threading.Thread(target=tentar) for _ in range(5)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+        self.assertEqual(len(aceitas), 1)
+
+
+class TestAuditoriaSemCredencial(SigbefTestCase):
+    def test_cartao_recusado_nao_vai_inteiro_para_a_auditoria(self):
+        for codigo in ("USR-SECRETO-98765", "1234"):
+            self.assertIsNone(auth.autenticar_por_codigo(codigo))
+            with database.db_cursor() as cur:
+                cur.execute("SELECT detalhes FROM auditoria "
+                            "WHERE acao = 'LOGIN_FALHA' ORDER BY id DESC")
+                detalhes = cur.fetchone()[0]
+            self.assertNotIn(codigo, detalhes)
 
 
 class TestForcaBrutaEmParalelo(SigbefTestCase):

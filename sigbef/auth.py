@@ -214,7 +214,8 @@ def autenticar_por_codigo(codigo_barras: str) -> Optional[Sessao]:
         row = cur.fetchone()
         if not row or not row["ativo"]:
             registrar_auditoria(None, "LOGIN_FALHA",
-                                 f"cartao={codigo[:40]}")
+                                 # o código é a credencial: só o final entra no registro
+                                 f"cartao=***{codigo[-4:] if len(codigo) > 8 else ''}")
             return None
     registrar_auditoria(row["id"], "LOGIN_CARTAO", f"Perfil={row['perfil']}")
     return Sessao(
