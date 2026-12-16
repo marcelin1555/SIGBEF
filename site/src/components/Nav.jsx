@@ -3,6 +3,7 @@ import { NavLink, Link } from 'react-router-dom'
 import { LINKS } from '../config'
 
 const links = [
+  { to: '/escolas', label: 'Para escolas' },
   { to: '/funcionalidades', label: 'Funcionalidades' },
   { to: '/download', label: 'Como instalar' },
   { to: '/planos', label: 'Planos' },
@@ -22,7 +23,7 @@ export default function Nav() {
           <span className="font-titulo font-extrabold text-xl text-dark">SIGBEF</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-6 text-sm font-medium">
+        <div className="hidden lg:flex items-center gap-5 whitespace-nowrap text-sm font-medium">
           {links.map(({ to, label }) => (
             <NavLink key={to} to={to}
               className={({ isActive }) =>
@@ -39,7 +40,7 @@ export default function Nav() {
           </a>
         </div>
 
-        <button type="button" className="md:hidden p-2.5 -mr-2.5 rounded-lg text-gray-600 hover:bg-gray-50"
+        <button type="button" className="lg:hidden p-2.5 -mr-2.5 rounded-lg text-gray-600 hover:bg-gray-50"
           onClick={() => setOpen(o => !o)} aria-label="Menu" aria-expanded={open}>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {open
@@ -52,7 +53,7 @@ export default function Nav() {
       {/* inert quando fechado: sem isso, os links continuam focáveis por
           teclado/leitor de tela mesmo com o menu visualmente recolhido
           (max-h-0), porque overflow-hidden só corta a exibição. */}
-      <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${open ? 'max-h-72' : 'max-h-0'}`}
+      <div className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${open ? 'max-h-[32rem]' : 'max-h-0'}`}
         inert={!open}>
         <div className="border-t border-gray-100 bg-white px-4 py-3 flex flex-col gap-1">
           {links.map(({ to, label }) => (

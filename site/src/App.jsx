@@ -13,6 +13,10 @@ const PlanosPage = lazy(() => import('./pages/PlanosPage'))
 const EquipePage = lazy(() => import('./pages/EquipePage'))
 const NovidadesPage = lazy(() => import('./pages/NovidadesPage'))
 const EventosPage = lazy(() => import('./pages/EventosPage'))
+const info = nome => lazy(() => import('./pages/InfoPages').then(m => ({ default: m[nome] })))
+const EscolasPage = info('EscolasPage')
+const SegurancaPage = info('SegurancaPage')
+const PerguntasPage = info('PerguntasPage')
 
 const TITULO_PADRAO = 'SIGBEF — Biblioteca escolar gratuita, offline e código aberto'
 
@@ -24,6 +28,9 @@ const PAGINAS = {
   '/planos': { titulo: 'Planos', descricao: 'O SIGBEF é gratuito. Implantação assistida e suporte mensal são opcionais.' },
   '/equipe': { titulo: 'Equipe', descricao: 'Estudantes do CEFE, escola pública de Jardim do Seridó/RN, que criaram o SIGBEF.' },
   '/eventos': { titulo: 'Eventos', descricao: 'Feiras, seminários e premiações em que o SIGBEF esteve.' },
+  '/escolas': { titulo: 'Para a sua escola', descricao: 'O que é preciso para colocar o SIGBEF na biblioteca da sua escola: equipamento, acervo, etiquetas e custo.' },
+  '/seguranca': { titulo: 'Segurança e dados', descricao: 'Onde ficam os dados dos alunos no SIGBEF, o que o sistema faz para protegê-los e o que ele não faz.' },
+  '/perguntas': { titulo: 'Perguntas frequentes', descricao: 'Internet, leitor de código de barras, backup, planilha e suporte: as dúvidas mais comuns sobre o SIGBEF.' },
   '/novidades': { titulo: 'Novidades', descricao: 'Tudo que mudou no SIGBEF, versão por versão.' },
 }
 
@@ -61,6 +68,9 @@ export default function App() {
             <Route path="/equipe" element={<EquipePage />} />
             <Route path="/novidades" element={<NovidadesPage />} />
             <Route path="/eventos" element={<EventosPage />} />
+            <Route path="/escolas" element={<EscolasPage />} />
+            <Route path="/seguranca" element={<SegurancaPage />} />
+            <Route path="/perguntas" element={<PerguntasPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

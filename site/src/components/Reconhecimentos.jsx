@@ -20,7 +20,7 @@ const itens = [
     icon: faFlask,
     quando: 'Dezembro de 2026',
     titulo: 'XVI Feira de Ciências do Semiárido Potiguar',
-    texto: 'Indicado pela III FICTS para a feira em Mossoró, na categoria Juvenil.',
+    texto: 'Indicado pela III FICTS, o SIGBEF foi apresentado em Mossoró, na categoria Juvenil.',
   },
 ]
 

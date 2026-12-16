@@ -29,7 +29,7 @@ const plataformas = [
       { icon: faPlug, texto: 'API REST opcional para integrar com outros sistemas' },
       { icon: faPalette, texto: 'Cores e brasão da escola personalizáveis' },
     ],
-    rodape: 'Windows, Linux ou macOS. 100% offline — nenhum dado sai da escola.',
+    rodape: 'Windows, Linux ou macOS. Atende sem internet, com os dados no computador da escola.',
   },
   {
     chave: 'android',

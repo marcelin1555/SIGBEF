@@ -23,7 +23,9 @@ const linha_do_tempo = [
   { ano: 'set/26', evento: 'v1.14: a busca passa a ignorar acento e maiúscula, aceita as palavras em qualquer ordem e acha pelo tombo e pelo ISBN.' },
   { ano: 'out/26', evento: '2º lugar na etapa estadual do Desafio Liga Jovem, do Sebrae, na categoria Educação Profissional e Técnico.' },
   { ano: 'out/26', evento: 'Teste de carga com 250 mil livros: listar 50 registros levou 2,4 ms, na mediana de 20 medições.' },
+  { ano: 'nov/26', evento: 'A equipe apresenta o SIGBEF na EXPOIERN 2026: Tec Mulheres, em Jardim de Piranhas.' },
   { ano: 'dez/26', evento: 'XVI Feira de Ciências do Semiárido Potiguar, em Mossoró, nos dias 3 e 4 de dezembro.' },
+  { ano: 'dez/26', evento: 'v1.15.0: reforço na segurança do login, do envio de e-mails e da API, e correção na busca do acervo.' },
 ]
 
 export default function EquipePage() {

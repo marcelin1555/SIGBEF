@@ -26,6 +26,9 @@ export default function Footer() {
           <div>
             <h2 className="text-white font-semibold text-sm mb-3">Produto</h2>
             <ul className="space-y-2 text-sm">
+              <li><Link to="/escolas" className="hover:text-white transition-colors">Para a sua escola</Link></li>
+              <li><Link to="/seguranca" className="hover:text-white transition-colors">Segurança e dados</Link></li>
+              <li><Link to="/perguntas" className="hover:text-white transition-colors">Perguntas frequentes</Link></li>
               <li><Link to="/funcionalidades" className="hover:text-white transition-colors">Funcionalidades</Link></li>
               <li><Link to="/download" className="hover:text-white transition-colors">Como instalar</Link></li>
               <li><Link to="/planos" className="hover:text-white transition-colors">Planos e preços</Link></li>

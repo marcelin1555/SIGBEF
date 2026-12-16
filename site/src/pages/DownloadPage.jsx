@@ -32,7 +32,7 @@ const passos = [
 const faq = [
   {
     q: 'Funciona sem internet?',
-    r: 'Sim, 100% offline. O banco de dados fica no próprio computador. Nenhum dado sai da escola.',
+    r: 'Sim. O atendimento funciona offline e o banco de dados fica no próprio computador. Só alguns extras usam internet, como a busca por ISBN e o aviso por e-mail.',
   },
   {
     q: 'Preciso instalar mais alguma coisa?',
