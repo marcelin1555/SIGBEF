@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    { "source": "/llms.txt", "destination": "/llm.md" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
