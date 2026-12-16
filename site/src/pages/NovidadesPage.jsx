@@ -25,6 +25,19 @@ function Badge({ texto }) {
 
 const versoes = [
   {
+    numero: '1.15.0',
+    data: '16 de dezembro de 2026',
+    destaque: true,
+    categorias: ['Segurança', 'Interface', 'Robustez'],
+    itens: [
+      { cat: 'Segurança', texto: 'O bloqueio por senha errada vale também para tentativas feitas ao mesmo tempo. Antes, vinte tentativas simultâneas passavam todas pelo limite de cinco' },
+      { cat: 'Segurança', texto: 'O envio de avisos por e-mail confere o certificado do servidor e não manda a senha da biblioteca sem criptografia' },
+      { cat: 'Interface', texto: 'O aplicativo Android ganhou visual novo, com a navegação do Material 3' },
+      { cat: 'Robustez', texto: 'Renovar não encurta mais o prazo, e dois pedidos feitos ao mesmo tempo não furam o limite de empréstimos' },
+      { cat: 'Robustez', texto: 'A busca do acervo não dá mais erro quando um código com hífen vem junto de outra palavra, e a API derruba conexões paradas' },
+    ],
+  },
+  {
     numero: '1.14.1',
     data: '26 de setembro de 2026',
     categorias: ['Robustez'],
@@ -35,7 +48,6 @@ const versoes = [
   {
     numero: '1.14.0',
     data: '26 de setembro de 2026',
-    destaque: true,
     categorias: ['Busca', 'Interface', 'Acessibilidade'],
     itens: [
       { cat: 'Busca', texto: 'A pesquisa não liga mais para acento nem maiúscula: "joao" acha "João", "coracao" acha "Coração". Antes, quem digitava sem acento não achava nada' },

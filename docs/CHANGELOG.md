@@ -2,10 +2,32 @@
 
 Todas as mudanças relevantes deste projeto serão documentadas aqui.
 
-## [Não lançado]
+## [1.15.0] — 2026-12-16
 
-Mudanças que já estão no repositório, depois da 1.14.1, e ainda não
-saíram numa versão com instalador.
+Correções de segurança, o aplicativo Android com visual novo e um
+script para passar a ficha de empréstimos em planilha para o sistema.
+
+### Segurança (16/12)
+
+- **O bloqueio por senha errada vale com tentativas em paralelo.** A
+  tentativa passa a ser contada antes de a senha ser conferida. Antes,
+  vinte tentativas simultâneas passavam todas pelo limite de cinco
+- **O envio de e-mail valida o certificado do servidor** e não manda a
+  senha se o servidor não oferecer STARTTLS
+- **A API derruba conexão parada em 15 segundos**, que antes prendia
+  uma thread indefinidamente
+- Testes de regressão para injeção de SQL no login e nas buscas
+
+### Corrigido (16/12)
+
+- A busca do acervo dava erro de sintaxe quando um código com hífen
+  vinha junto de outra palavra ("machado 978-85")
+
+### Novo (16/12)
+
+- `tools/importar_ficha.py` passa para o banco os empréstimos anotados
+  na ficha em planilha, com as datas originais. Tem prévia, faz backup
+  antes de gravar e lista as linhas que precisam de conferência
 
 ### Corrigido (03/11)
 
