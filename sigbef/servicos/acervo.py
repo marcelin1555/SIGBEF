@@ -418,7 +418,9 @@ def consulta_de_busca(termo: str) -> Optional[str]:
         if len(partes) > 1 and any(ch.isdigit() for ch in pedaco):
             frase = '(%s OR "%s"*)' % (frase, "".join(partes))
         blocos.append(frase)
-    return " ".join(blocos) or None
+    # AND por extenso: o FTS5 não aceita AND implícito antes de "(", e
+    # "machado 978-85" dava erro de sintaxe.
+    return " AND ".join(blocos) or None
 
 
 def _filtro_de_livros(termo: str, apenas_disponiveis: bool,

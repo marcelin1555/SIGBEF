@@ -15,6 +15,7 @@ para testes, que rodam sem rede.
 from __future__ import annotations
 
 import smtplib
+import ssl
 from email.message import EmailMessage
 from typing import Callable, Optional
 
@@ -157,8 +158,15 @@ class _ConexaoSMTP:
             self._smtp = smtplib.SMTP(self._host, self._porta, timeout=15)
             self._smtp.ehlo()
             if self._smtp.has_extn("starttls"):
-                self._smtp.starttls()
+                # Sem contexto, o smtplib aceita qualquer certificado.
+                self._smtp.starttls(context=ssl.create_default_context())
                 self._smtp.ehlo()
+            elif self._usuario:
+                self._smtp.close()
+                raise RegraNegocioError(
+                    "O servidor de e-mail não oferece conexão segura "
+                    "(STARTTLS), então a senha não foi enviada. Confira o "
+                    "host e a porta em Configurações (em geral, 587).")
             if self._usuario:
                 self._smtp.login(self._usuario, self._senha)
         except (smtplib.SMTPException, OSError) as e:

@@ -152,7 +152,8 @@ def autenticar(matricula: str, senha: str,
     if not matricula or not senha:
         return None
 
-    with db_cursor() as cur:
+    tentativa = None
+    with db_cursor(imediato=True) as cur:
         cur.execute(
             "SELECT id, nome, matricula, email, perfil, senha_hash, ativo "
             "FROM usuario WHERE matricula = ?",
@@ -161,24 +162,35 @@ def autenticar(matricula: str, senha: str,
         row = cur.fetchone()
         if row and perfis is not None and row["perfil"] not in perfis:
             row = None
-        if not row or not row["ativo"]:
-            # Gasta o mesmo tempo de um login válido antes de negar
-            verificar_senha(senha, _hash_fantasma())
-            registrar_auditoria(None, "LOGIN_FALHA",
-                                 f"matricula={matricula[:40]}")
-            return None
-        # Conta bloqueada: nem testa a senha (barra força-bruta mesmo que
-        # a tentativa atual traga a senha certa, durante a janela)
-        if _conta_bloqueada(cur, row["id"]):
-            verificar_senha(senha, _hash_fantasma())
-            registrar_auditoria(row["id"], "LOGIN_BLOQUEADO",
-                                 "muitas tentativas")
-            return None
-        if not verificar_senha(senha, row["senha_hash"]):
-            registrar_auditoria(row["id"], "LOGIN_FALHA", "senha incorreta")
-            return None
+        valida = bool(row and row["ativo"])
+        if valida and not _conta_bloqueada(cur, row["id"]):
+            # A tentativa entra como falha ANTES de conferir a senha, na
+            # mesma transação que conferiu o limite, e vira LOGIN se a
+            # senha bater. Gravando só depois, vinte tentativas em paralelo
+            # passavam todas pelo limite de cinco.
+            cur.execute(
+                "INSERT INTO auditoria(usuario_id, acao, detalhes) "
+                "VALUES (?, 'LOGIN_FALHA', 'senha incorreta')", (row["id"],))
+            tentativa = cur.lastrowid
 
-    registrar_auditoria(row["id"], "LOGIN", f"Perfil={row['perfil']}")
+    if not valida:
+        # Gasta o mesmo tempo de um login válido antes de negar
+        verificar_senha(senha, _hash_fantasma())
+        registrar_auditoria(None, "LOGIN_FALHA", f"matricula={matricula[:40]}")
+        return None
+    if tentativa is None:
+        # Conta bloqueada: nem testa a senha, mesmo que seja a certa
+        verificar_senha(senha, _hash_fantasma())
+        registrar_auditoria(row["id"], "LOGIN_BLOQUEADO", "muitas tentativas")
+        return None
+    if not verificar_senha(senha, row["senha_hash"]):
+        return None
+
+    with db_cursor() as cur:
+        cur.execute(
+            "UPDATE auditoria SET acao = 'LOGIN', detalhes = ?, "
+            "timestamp = datetime('now','localtime') WHERE id = ?",
+            (f"Perfil={row['perfil']}", tentativa))
     return Sessao(
         id=row["id"],
         nome=row["nome"],

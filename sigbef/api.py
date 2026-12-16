@@ -166,6 +166,9 @@ _ROTA_RENOVAR = re.compile(r"^/api/v1/emprestimos/(\d+)/renovar$")
 
 class _Handler(BaseHTTPRequestHandler):
     server_version = "SIGBEF-API"
+    # Sem prazo, quem abre a conexão e não manda nada prende uma thread
+    # para sempre.
+    timeout = 15
 
     # Sem log de acesso no console (auditoria cobre o que importa)
     def log_message(self, fmt, *args):  # noqa: D102
