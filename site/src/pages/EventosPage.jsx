@@ -5,34 +5,41 @@ import { CabecalhoPagina } from '../components/ui'
 // Eventos que ainda vão acontecer. Não têm galeria: quando o evento
 // passar, é só mover a entrada pro array `eventos` de baixo e soltar as
 // fotos em public/eventos/<id>/.
-const proximos = [
-  {
-    id: 'expoiern-2026',
-    titulo: 'EXPOIERN 2026: Tec Mulheres',
-    data: '5 de novembro de 2026',
-    dataISO: '2026-11-05',
-    local: 'Jardim de Piranhas/RN',
-    descricao:
-      'Projeto aprovado para a mostra de tecnologia, educação, ciência e protagonismo feminino ' +
-      'do IERN, Campus Maria do Carmo Ferreira. A equipe apresenta o SIGBEF funcionando ' +
-      'com o acervo real da biblioteca do CEFE.',
-  },
-  {
-    id: 'fcsp-2026',
-    titulo: 'XVI Feira de Ciências do Semiárido Potiguar',
-    data: '3 e 4 de dezembro de 2026',
-    dataISO: '2026-12-03',
-    local: 'Mossoró/RN',
-    descricao:
-      'Indicado pela III FICTS, o SIGBEF participa da Feira Juvenil, realizada pela UFERSA no ' +
-      'Parque de Exposições Expocenter. A equipe leva o sistema funcionando para o público ' +
-      'e para os avaliadores.',
-  },
-]
+const proximos = []
 
 // Cada evento tem uma pasta em public/eventos/<id>/ com as fotos.
 // Pra adicionar fotos: solta os arquivos na pasta e lista aqui embaixo.
 const eventos = [
+  {
+    id: 'fcsp-2026',
+    titulo: 'XVI Feira de Ciências do Semiárido Potiguar',
+    data: '3 e 4 de dezembro de 2026',
+    local: 'Mossoró/RN',
+    descricao:
+      'Indicado pela III FICTS, o SIGBEF participou da Feira Juvenil, realizada pela UFERSA. ' +
+      'Durante os dois dias, a equipe apresentou o sistema funcionando para o público e para ' +
+      'os avaliadores, e recebeu o certificado de participação na feira.',
+    fotos: [
+      { src: '/eventos/fcsp-2026/fcsp-01.webp', alt: 'Equipe e orientador no estande do SIGBEF na feira' },
+      { src: '/eventos/fcsp-2026/fcsp-02.webp', alt: 'Equipe mostrando o SIGBEF funcionando a um visitante' },
+      { src: '/eventos/fcsp-2026/fcsp-03.webp', alt: 'Equipe e orientador em frente ao Centro de Exposições da UFERSA' },
+      { src: '/eventos/fcsp-2026/fcsp-04.webp', alt: 'Equipe com a mascote do Ciência para Todos no Semiárido Potiguar' },
+      { src: '/eventos/fcsp-2026/fcsp-05.webp', alt: 'Equipe e orientador no palco da feira' },
+    ],
+  },
+  {
+    id: 'expoiern-2026',
+    titulo: 'EXPOIERN 2026: Tec Mulheres',
+    data: '5 de novembro de 2026',
+    local: 'Jardim de Piranhas/RN',
+    descricao:
+      'O SIGBEF foi aprovado para a mostra de tecnologia, educação, ciência e protagonismo ' +
+      'feminino do IERN, Campus Maria do Carmo Ferreira, e apresentado funcionando com o ' +
+      'acervo real da biblioteca do CEFE.',
+    fotos: [
+      { src: '/eventos/expoiern-2026/expoiern-01.webp', alt: 'Estande do SIGBEF na EXPOIERN, com o sistema aberto e o banner do projeto' },
+    ],
+  },
   {
     id: 'liga-jovem-2026',
     titulo: 'Desafio Liga Jovem: 2º lugar na etapa estadual',
