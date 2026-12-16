@@ -12,7 +12,7 @@ const passos = [
   {
     n: '1', titulo: 'Baixe o instalador',
     texto: 'Acesse a página de releases no GitHub e baixe o pacote do seu sistema: instalador SIGBEF_Setup.exe (Windows), .tar.gz (Linux) ou .zip (macOS). É gratuito, sem cadastro, sem condições.',
-    link: LINKS.download,
+    link: LINKS.releases,
     linkLabel: 'Ir para releases',
   },
   {

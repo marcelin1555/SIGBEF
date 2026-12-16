@@ -31,7 +31,7 @@ export default function Footer() {
               <li><Link to="/planos" className="hover:text-white transition-colors">Planos e preços</Link></li>
               <li><Link to="/novidades" className="hover:text-white transition-colors">Novidades</Link></li>
               <li>
-                <a href={LINKS.download} target="_blank" rel="noopener noreferrer"
+                <a href={LINKS.releases} target="_blank" rel="noopener noreferrer"
                   className="hover:text-white transition-colors">Releases</a>
               </li>
             </ul>
